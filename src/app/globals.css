@@ -1,21 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  /* Primary app colors */
+  --background: #ffffff; /* force white background */
   --foreground: #171717;
+  --accent: #ef4444; /* red-500 */
 }
 
-@theme inline {
+:root {
+  /* Primary app colors */
+  --background: #ffffff; /* force white background */
+  --foreground: #171717;
+  --accent: #ef4444; /* red-500 */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+/* Keep the app background white even if the user prefers dark mode */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #f8fafc;
   }
 }
 
@@ -23,4 +30,13 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  margin: 0;
 }
+
+/* Helper utility classes for accent color (can be used in components) */
+.bg-accent { background-color: var(--accent); }
+.text-accent { color: var(--accent); }
+.border-accent { border-color: var(--accent); }
+.ring-accent { box-shadow: 0 0 0 4px rgba(239,68,68,0.12); }
+
